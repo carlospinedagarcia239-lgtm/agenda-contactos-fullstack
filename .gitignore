@@ -1,0 +1,14 @@
+/backend/api/config/database.local.php
+/backend/api/config/database.hosting.php
+
+.env
+.env.*
+node_modules/
+dist/
+
+
+/backend/api/uploads/contactos/*
+!/backend/api/uploads/contactos/.gitkeep
+/backend/api/uploads/usuarios/*
+!/backend/api/uploads/usuarios/.gitkeep  
+/database/respaldo_agenda_contactos.sql
