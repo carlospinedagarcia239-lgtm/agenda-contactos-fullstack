@@ -12,3 +12,6 @@ dist/
 /backend/api/uploads/usuarios/*
 !/backend/api/uploads/usuarios/.gitkeep  
 /database/respaldo_agenda_contactos.sql
+/backend/config/
+/backend/probar_conexion.php
+/backend/probar_database.php
