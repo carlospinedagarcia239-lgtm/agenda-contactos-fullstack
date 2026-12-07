@@ -1,11 +1,9 @@
-
 <?php
 
 function obtenerUsuarioAutenticado(PDO $pdo): array
 {
     header("Content-Type: application/json; charset=utf-8");
 
-    // Obtener encabezados HTTP
     $headers = [];
 
     if (function_exists("getallheaders")) {
@@ -18,13 +16,12 @@ function obtenerUsuarioAutenticado(PDO $pdo): array
         ?? $_SERVER["REDIRECT_HTTP_AUTHORIZATION"]
         ?? "";
 
-    // Comprobar formato Bearer
     if (!preg_match('/^Bearer\s+(\S+)$/i', trim($authorization), $coincidencias)) {
         http_response_code(401);
 
         echo json_encode([
             "success" => false,
-            "message" => "Token de autenticación requerido."
+            "message" => "Token de autenticacion requerido."
         ]);
 
         exit;
@@ -32,7 +29,6 @@ function obtenerUsuarioAutenticado(PDO $pdo): array
 
     $token = $coincidencias[1];
 
-    // Buscar y validar token y expiración
     $consulta = $pdo->prepare("
         SELECT id, nombre_de_usuario, foto
         FROM usuarios
@@ -47,13 +43,12 @@ function obtenerUsuarioAutenticado(PDO $pdo): array
 
     $usuario = $consulta->fetch(PDO::FETCH_ASSOC);
 
-    // Rechazar token inexistente o vencido
     if (!$usuario) {
         http_response_code(401);
 
         echo json_encode([
             "success" => false,
-            "message" => "Token inválido o expirado."
+            "message" => "Token invalido o expirado."
         ]);
 
         exit;
