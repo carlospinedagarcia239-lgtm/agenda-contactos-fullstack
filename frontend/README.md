@@ -1,44 +1,19 @@
-# .
+## Agenda de Contactos - Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+El frontend está desarrollado con Vue 3 y utiliza Vue Router
+para la navegación entre las diferentes vistas de la aplicación.
 
-## Recommended IDE Setup
+### Funcionalidades principales
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Inicio de sesión y registro de usuarios.
+- Consulta y administración de contactos.
+- Creación, edición y eliminación de contactos.
+- Actualización del perfil del usuario.
+- Gestión del estado de autenticación mediante Pinia.
+- Comunicación con el backend mediante solicitudes HTTP.
 
-## Recommended Browser Setup
+### Configuración
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+La dirección del backend se configura mediante el archivo
+`public/config.json`, lo que permite conectar el frontend
+con diferentes entornos de publicación.
